@@ -12,7 +12,7 @@
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.18.5",
     "react-i18next": "^13.2.2",
-    "i18next": "^23.10.1"
+    "i18next": "26.3.4"
   },
   "devDependencies": {
     "vite": "^6.4.6",
