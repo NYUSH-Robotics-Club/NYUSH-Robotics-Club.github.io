@@ -78,7 +78,7 @@ export const EVENTS = [
     date: { en: 'Dec 17–20, 2026', zh: '2026年12月17–20日' },
     dateISO: '2026-12-17',
     title: {
-      en: '2026–27 VEX Robotics iSTEMn Signature Event – VEX U',
+      en: '2026–27 VEX Robotics iSTEMn Signature Event\u00a0–\u00a0VEX\u00a0U',
       zh: '2026–27 赛季 VEX 机器人 iSTEMn 国际签名赛 · 大学组',
     },
     ranking: { en: '8th', zh: '第 8 名' },

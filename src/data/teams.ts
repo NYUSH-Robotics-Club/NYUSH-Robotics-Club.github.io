@@ -49,7 +49,7 @@ export const teams: { [T in TeamId]: Team<T> } = {
       en: 'We design, build and drive 15-inch robots in the university division of the VEX Robotics Competition.',
       zh: '我们自主设计、制造并操控 15 英寸机器人，参加 VEX 机器人竞赛大学组比赛。',
     },
-    photoId: 'sjtu-vex-u-2026',
-    resultId: 'vex-asian-open-xian-2026',
+    photoId: 'vex-u-istemn-2026',
+    resultId: 'vex-u-istemn-2026',
   },
 };
