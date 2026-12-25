@@ -7,6 +7,16 @@ import { eventById } from '../data/events';
 import { EventImage } from '../components/Timeline';
 import usePageTitle from '../hooks/usePageTitle';
 
+// 关于页使用全员大会合影原图，活动时间线保留竖版海报。
+const clubPhoto = {
+  ...eventById('all-member-meeting-2026'),
+  img: '/images/events/2026-2027/all-member-meeting-group.webp',
+  imgSmall: '/images/events/2026-2027/all-member-meeting-group-700.webp',
+  imgW: 1400,
+  imgH: 933,
+  focus: '50% 90%',
+};
+
 export default function About() {
   const { t } = useTranslation();
   usePageTitle(t('about.title'));
@@ -24,7 +34,7 @@ export default function About() {
             <h1>{t('about.title')}</h1>
             <p className="lead">{t('about.missionBody')}</p>
           </header>
-          <div className="photo"><EventImage event={eventById('involvement-fair-2024')} wide /></div>
+          <div className="photo"><EventImage event={clubPhoto} wide /></div>
         </div>
       </div>
       <section className="section" id="groups" tabIndex={-1}>

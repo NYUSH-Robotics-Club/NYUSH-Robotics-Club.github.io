@@ -47,7 +47,7 @@ export default function Team({ id }: { id: TeamId }) {
           <h2>{t('team.results')}</h2>
           <Link className="text-link" to="/events">{t('home.allEvents')} <Arrow /></Link>
         </div>
-        <Timeline events={entries} gallery={gallery} omitPhoto={cover.id} byYear />
+        <Timeline events={entries} gallery={gallery} omitPhoto={team.showCoverInTimeline ? undefined : cover.id} byYear />
       </section>
       {team.sources && (
         <section className="sources split" id="sources" tabIndex={-1}>

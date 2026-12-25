@@ -18,13 +18,10 @@ function Squads() {
     <div className="squads">
       {Object.values(teams).map(team => {
         const highlight = eventById(team.resultId);
-        const cover = team.homeCover
-          ? { ...eventById(team.homeCover.eventId), ...team.homeCover }
-          : eventById(team.photoId);
         return (
           <Link key={team.name} to={team.path} className="squad">
             <div className="squad__cover">
-              <EventImage event={cover} />
+              <EventImage event={eventById(team.photoId)} />
             </div>
             <div className="squad__title">
               <img className="competition-mark" src={team.logo} alt="" loading="lazy" />
