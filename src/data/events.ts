@@ -46,8 +46,9 @@ export interface ClubEvent {
   title: LocalizedText;
   /** 这场比赛的奖项；没拿奖就省略 */
   awards?: readonly EventAward[];
-  /** 区域排名或单场比赛结果。与奖项分开呈现。 */
+  /** 排名或单场比赛结果。与奖项分开呈现。 */
   ranking?: LocalizedText;
+  rankingLabel?: LocalizedText;
   match?: LocalizedText;
   /** 可选的缩略图焦点，原图在灯箱中完整显示 */
   focus?: string;
@@ -61,6 +62,8 @@ export interface ClubEvent {
   imgW?: number;
   imgH?: number;
   imgAlt?: LocalizedText;
+  /** 同一活动的其他照片，紧跟主图在灯箱中显示。 */
+  extraPhotos?: readonly { src: string; alt: LocalizedText }[];
   body: readonly LocalizedText[];
   speaker?: SpeakerInfo;
   /** 详情链接，与图片按钮分离 */
@@ -68,6 +71,197 @@ export interface ClubEvent {
 }
 
 export const EVENTS = [
+  {
+    id: 'vex-u-istemn-2026',
+    team: 'vexu',
+    kind: 'competition',
+    date: { en: 'Dec 17–20, 2026', zh: '2026年12月17–20日' },
+    dateISO: '2026-12-17',
+    title: {
+      en: '2026–27 VEX Robotics iSTEMn Signature Event – VEX U',
+      zh: '2026–27 赛季 VEX 机器人 iSTEMn 国际签名赛 · 大学组',
+    },
+    ranking: { en: '8th', zh: '第 8 名' },
+    rankingLabel: { en: 'Highest ranking during the event', zh: '赛中最高排名' },
+    img: '/images/events/2026-2027/vex-u-istemn.webp',
+    imgSmall: '/images/events/2026-2027/vex-u-istemn-700.webp',
+    imgW: 1400,
+    imgH: 1034,
+    imgAlt: {
+      en: 'VEX U team members holding the NYUSH1 banner at the iSTEMn Signature Event',
+      zh: 'VEX U 队员手持 NYUSH1 横幅在 iSTEMn 国际签名赛现场合影',
+    },
+    body: [
+      {
+        en: 'Eight club members took part in our first VEX U event of the season. Two of them volunteered as judges. At the time, our team ranked 46th in the VEX U World Skills Standings.',
+        zh: '本赛季首场 VEX U 比赛，我们有 8 名社员到场，其中 2 人担任志愿裁判。当时，我们在 VEX U 世界技能榜上排名第 46。',
+      },
+    ],
+  },
+  {
+    id: 'robomaster-unnc-2026',
+    team: 'robomaster',
+    kind: 'club',
+    date: { en: 'Nov 26–29, 2026', zh: '2026年11月26–29日' },
+    dateISO: '2026-11-26',
+    title: { en: 'RoboMaster Exchange at UNNC', zh: '宁波诺丁汉大学 RoboMaster 交流活动' },
+    focus: '50% 0%',
+    img: '/images/events/2026-2027/unnc.webp',
+    imgSmall: '/images/events/2026-2027/unnc-700.webp',
+    imgW: 1080,
+    imgH: 1350,
+    imgAlt: {
+      en: 'Group photo and workshop snapshots from the visit to UNNC’s RoboMaster team',
+      zh: '宁波诺丁汉大学 RoboMaster 交流活动海报上的合影和工作间照片',
+    },
+    body: [
+      {
+        en: 'Over Thanksgiving break, seven of us spent three days on campus at the University of Nottingham Ningbo China (UNNC). We met with about ten members of their RoboMaster team to compare how we build our robots and prepare for matches.',
+        zh: '感恩节假期，7 名社员到访宁波诺丁汉大学。在校期间的三天里，我们与该校约 10 名队员交流了机器人搭建方法和 RoboMaster 备赛经验。',
+      },
+    ],
+  },
+  {
+    id: 'robot-building-workshop-2026',
+    team: 'club',
+    kind: 'club',
+    date: { en: 'Nov 20, 2026', zh: '2026年11月20日' },
+    dateISO: '2026-11-20',
+    title: { en: 'Build Your Own Robot: Hands-on Robotics', zh: '动手搭建机器人工作坊' },
+    focus: '50% 44%',
+    img: '/images/events/2026-2027/workshop.webp',
+    imgSmall: '/images/events/2026-2027/workshop-700.webp',
+    imgW: 1098,
+    imgH: 1464,
+    imgAlt: {
+      en: 'Students assembling a wheeled robot together at a workbench',
+      zh: '同学们在工作台前一起组装轮式机器人',
+    },
+    extraPhotos: [{
+      src: '/images/events/2026-2027/workshop-poster.webp',
+      alt: {
+        en: 'Workshop poster showing students at different stages of the robot build',
+        zh: '工作坊海报记录了同学们搭建机器人的不同步骤',
+      },
+    }],
+    body: [
+      {
+        en: 'About 20 students built robots from start to finish with help from our mechanical team. They worked through a series of individual and group tasks, completing every challenge.',
+        zh: '约 20 名同学在机械组成员的指导下，动手体验了搭建机器人的全过程。大家既要独立完成个人任务，也要分工协作，最终完成了全部挑战。',
+      },
+    ],
+  },
+  {
+    id: 'design-mechanics-2026',
+    team: 'club',
+    kind: 'club',
+    date: { en: 'Nov 19, 2026', zh: '2026年11月19日' },
+    dateISO: '2026-11-19',
+    title: { en: 'Introduction to Robotics: Design & Mechanics', zh: '机器人入门讲座：设计与机械原理' },
+    img: '/images/events/2026-2027/mechanics.webp',
+    imgSmall: '/images/events/2026-2027/mechanics-700.webp',
+    imgW: 1400,
+    imgH: 933,
+    imgAlt: {
+      en: 'Tim explaining a design change with a projected model of a robot',
+      zh: 'Tim 对照投影中的机器人模型讲解如何改进设计',
+    },
+    extraPhotos: [{
+      src: '/images/events/2026-2027/mechanics-poster.webp',
+      alt: {
+        en: 'Design and Mechanics poster with photos from the talk and a list of topics',
+        zh: '设计与机械原理讲座海报，附现场照片和讲座主题',
+      },
+    }],
+    body: [
+      {
+        en: 'Tim, who leads our mechanical team, walked about 15 students through the basics of mechanical structures, 3D printing and robot design. After the half-hour talk, we kept the conversation going over bubble tea.',
+        zh: '机械组负责人 Tim 用半小时为约 15 名同学介绍了常见机械结构、3D 打印基础和机器人设计流程。讲座结束后，大家一边喝奶茶一边继续交流。',
+      },
+    ],
+  },
+  {
+    id: 'magnolia-house-2026',
+    team: 'club',
+    kind: 'club',
+    date: { en: 'Nov 16, 2026', zh: '2026年11月16日' },
+    dateISO: '2026-11-16',
+    title: { en: 'Robot Test Drives at Magnolia House', zh: 'Magnolia House 机器人试驾与活动推介' },
+    focus: '50% 63%',
+    img: '/images/events/2026-2027/magnolia-demo.webp',
+    imgSmall: '/images/events/2026-2027/magnolia-demo-700.webp',
+    imgW: 1014,
+    imgH: 1352,
+    imgAlt: {
+      en: 'Students watching a robot in front of the club table at Magnolia House',
+      zh: '同学们在 Magnolia House 的社团展台前观看机器人演示',
+    },
+    extraPhotos: [{
+      src: '/images/events/2026-2027/magnolia-group.webp',
+      alt: {
+        en: 'Club members posing with the robot at the Magnolia House table',
+        zh: '社员在 Magnolia House 展台前与机器人合影',
+      },
+    }],
+    body: [
+      {
+        en: 'Around 35 students stopped by our table at Magnolia House over lunch. We introduced our upcoming events and handed over the controls so students could try driving a robot we had just built.',
+        zh: '午餐时间，约 35 名同学来到我们在 Magnolia House 的展台。我们介绍了接下来的活动，还把遥控器交给同学们，让大家试驾刚搭好的机器人。',
+      },
+    ],
+  },
+  {
+    id: 'all-member-meeting-2026',
+    team: 'club',
+    kind: 'club',
+    date: { en: 'Oct 15, 2026', zh: '2026年10月15日' },
+    dateISO: '2026-10-15',
+    title: { en: 'NYUSH Robotics Club All-Member Meeting', zh: '机器人社全员大会' },
+    focus: '50% 31%',
+    img: '/images/events/2026-2027/all-member-meeting.webp',
+    imgSmall: '/images/events/2026-2027/all-member-meeting-700.webp',
+    imgW: 1080,
+    imgH: 1350,
+    imgAlt: {
+      en: 'Members holding the NYU Shanghai Robotics Club flag at the all-member meeting',
+      zh: '全员大会上，社员们手持上海纽约大学机器人社社旗合影',
+    },
+    body: [
+      {
+        en: 'About 30 members came together for our fall meeting. Our president reviewed safety practices for day-to-day work, then we got to know each other over pizza and bubble tea.',
+        zh: '约 30 名社员参加了秋季全员大会。社长讲解了日常活动中的安全注意事项，随后大家一起吃披萨、喝奶茶，认识新伙伴。',
+      },
+    ],
+  },
+  {
+    id: 'club-fair-2026',
+    team: 'club',
+    kind: 'club',
+    date: { en: 'Sep 10, 2026', zh: '2026年9月10日' },
+    dateISO: '2026-09-10',
+    title: { en: '2026 Fall Club Fair', zh: '2026 秋季社团招新会' },
+    img: '/images/events/2026-2027/club-fair.webp',
+    imgSmall: '/images/events/2026-2027/club-fair-700.webp',
+    imgW: 1206,
+    imgH: 798,
+    imgAlt: {
+      en: 'Club members with RoboMaster and VEX U robots at the fall fair booth',
+      zh: '秋季招新会上，社员与展台上的 RoboMaster 和 VEX U 机器人合影',
+    },
+    extraPhotos: [{
+      src: '/images/events/2026-2027/club-fair-robot.webp',
+      alt: {
+        en: 'A visitor photographing a robot carrying a purple Club Fair sign',
+        zh: '同学正在拍摄挂着紫色招新会标牌的机器人',
+      },
+    }],
+    body: [
+      {
+        en: 'We brought robots from both RoboMaster and VEX U to the fall Club Fair. Visitors got a close look at the robots as we walked them through the two competitions with posters we made for the fair.',
+        zh: '秋季招新会上，我们把 RoboMaster 和 VEX U 两支战队的机器人都带到了展台。来往的同学可以近距离观察机器人，社员们也结合自制海报介绍了两项比赛。',
+      },
+    ],
+  },
   {
     id: 'rmul-2026-jiangsu',
     team: 'robomaster',

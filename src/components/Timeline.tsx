@@ -8,7 +8,11 @@ import { ExpandIcon, useLightbox } from './Lightbox';
 import { Arrow } from './Club';
 
 export function eventPhoto(event: ClubEvent, lang: Lang) {
-  return event.img ? [{ src: imgUrl(event.img), alt: (event.imgAlt ?? event.title)[lang] }] : [];
+  if (!event.img) return [];
+  return [
+    { src: imgUrl(event.img), alt: (event.imgAlt ?? event.title)[lang] },
+    ...(event.extraPhotos ?? []).map(({ src, alt }) => ({ src: imgUrl(src), alt: alt[lang] })),
+  ];
 }
 
 export function EventImage({ event, wide = false }: { event: ClubEvent; wide?: boolean }) {
@@ -42,7 +46,7 @@ export function Results({ event, featured = false }: { event: ClubEvent; feature
           <span>{name[lang]}{!featured && detail && <small>{detail[lang]}</small>}</span>
         </li>
       ))}
-      {ranking && <li><strong>{ranking[lang]}</strong><span>{t('events.rank')}</span></li>}
+      {ranking && <li><strong>{ranking[lang]}</strong><span>{event.rankingLabel?.[lang] ?? t('events.rank')}</span></li>}
       {match && <li><strong>{match[lang]}</strong><span>{t('events.match')}</span></li>}
     </ul>
   );
