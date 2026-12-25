@@ -264,7 +264,7 @@ time,
 .site-header.is-solid::before { opacity: 0; }
 
 .site-header.is-solid {
-  background: rgba(0, 0, 0, 0.94);
+  background: var(--bg);
   border-bottom-color: var(--line);
 }
 
@@ -417,8 +417,10 @@ html:has(dialog[open]) {
 }
 
 .site-drawer > div {
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
-  padding: calc((var(--header-h) - 44px) / 2) var(--gutter);
+  padding: calc((var(--header-h) - 44px) / 2) var(--gutter) max(28px, env(safe-area-inset-bottom));
 }
 
 .site-drawer .menu-toggle {
@@ -432,7 +434,7 @@ html:has(dialog[open]) {
   margin-top: var(--sp-7);
 }
 
-.site-drawer a {
+.site-drawer .site-nav a {
   padding-block: var(--sp-4);
   border-bottom: 1px solid var(--line);
   font-size: 1.35rem;
@@ -444,11 +446,37 @@ html:has(dialog[open]) {
   bottom: 50%;
 }
 
+.drawer-teams {
+  margin-block: var(--sp-8);
+}
+
+.drawer-teams > span {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.drawer-teams a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.drawer-teams a[aria-current] { color: var(--accent); }
+.drawer-teams .competition-mark { width: 52px; height: 34px; }
+.site-drawer .btn { margin-top: auto; }
+
 @media (max-width: 820px) {
   :root { --header-h: 68px; }
 
   .site-header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .site-header__logo {
@@ -468,7 +496,15 @@ html:has(dialog[open]) {
     width: 72px;
     height: 34px;
     font-size: 0.81rem;
+    white-space: nowrap;
+    min-width: max-content;
   }
+}
+
+@media (max-width: 21rem) {
+  .site-header__actions { gap: 4px; }
+  .language-switch svg { display: none; }
+  .language-switch { padding-inline: 6px; }
 }
 
 /* 首页点云 */

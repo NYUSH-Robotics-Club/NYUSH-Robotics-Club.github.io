@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { mountDome } from '../lib/dome';
 
@@ -25,13 +26,13 @@ export default function ParticleHero() {
         <h1 id="club-title">{t('home.title')}</h1>
         <p className="dome__lead">{t('home.lead')}</p>
         <div className="dome__actions">
-          <a className="btn" href="#join">
+          <Link className="btn" to="#join">
             {t('home.join')}
             <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M10 2v15m-6-6 6 6 6-6" />
             </svg>
-          </a>
-          <a className="btn btn--ghost" href="#teams">{t('home.explore')}</a>
+          </Link>
+          <Link className="btn btn--ghost" to="#teams">{t('home.explore')}</Link>
         </div>
       </div>
       <button

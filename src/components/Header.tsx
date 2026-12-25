@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { dragon } from '../data/brand';
+import { teams } from '../data/teams';
 
 const LINKS = [
   { to: '/', key: 'nav.home' },
@@ -124,6 +125,16 @@ function Header() {
             </svg>
           </button>
           <Navigation onNavigate={close} />
+          <nav className="drawer-teams" aria-label={t('home.teamsTitle')}>
+            <span>{t('home.teamsTitle')}</span>
+            {Object.values(teams).map(team => (
+              <NavLink key={team.path} to={team.path} onClick={close}>
+                {team.name}
+                <img className="competition-mark" src={team.logo} alt="" />
+              </NavLink>
+            ))}
+          </nav>
+          <Link className="btn" to="/#join" onClick={close}>{t('home.join')}</Link>
         </div>
       </dialog>
     </header>

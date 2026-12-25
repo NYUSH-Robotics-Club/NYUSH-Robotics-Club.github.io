@@ -81,6 +81,8 @@
     "count_one": "{{count}} event",
     "count_other": "{{count}} events",
     "readMore": "Read the recap",
+    "years": "Jump to year",
+    "back": "Back to events",
     "speaker": "Speaker",
     "award": "Award",
     "rank": "Regional ranking",

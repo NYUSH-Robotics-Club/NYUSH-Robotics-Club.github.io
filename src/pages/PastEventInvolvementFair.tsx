@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Arrow } from '../components/Club';
 import { ExpandIcon, useLightbox } from '../components/Lightbox';
 import { eventPhoto } from '../components/Timeline';
@@ -12,6 +12,8 @@ const fair = eventById('involvement-fair-2024');
 export default function PastEventInvolvementFair() {
   const { t } = useTranslation();
   const lang = useLang();
+  const { state } = useLocation();
+  const navigate = useNavigate();
   usePageTitle(fair.title[lang]);
   const photos = [
     ...eventPhoto(fair, lang),
@@ -33,7 +35,9 @@ export default function PastEventInvolvementFair() {
           </button>
         ))}
       </div>
-      <Link to="/events" className="text-link"><Arrow back /> {t('home.allEvents')}</Link>
+      {state?.fromEvents
+        ? <button type="button" className="text-link" onClick={() => navigate(-1)}><Arrow back /> {t('events.back')}</button>
+        : <Link to="/events" className="text-link"><Arrow back /> {t('home.allEvents')}</Link>}
       {viewer}
     </article>
   );

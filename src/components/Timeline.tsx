@@ -75,11 +75,13 @@ export default function Timeline({ events, compact, omitPhoto, byYear, gallery }
         return (
           <article key={id} className={`record${photo ? '' : ' record--text'}`}
             id={showYear ? 'year-' + year : undefined} tabIndex={showYear ? -1 : undefined}>
-            <div className="record__meta">
+            <div className="record__meta" id={byYear ? id : undefined} tabIndex={byYear ? -1 : undefined}>
               <time dateTime={dateISO}>{event.date[lang]}</time>
               <span>{event.team === 'club' ? t('events.club') : teams[event.team].name}</span>
             </div>
-            <h3>{title[lang]}</h3>
+            <h3>{compact
+              ? <Link id={`latest-${id}`} to={`/events/#${id}`}>{title[lang]}{'\u00a0'}<Arrow /></Link>
+              : title[lang]}</h3>
             {photo && (
               <button type="button" className="photo" onClick={open(photo.src)}
                 aria-label={t('gallery.expand', { title: photo.alt })} aria-haspopup="dialog">
@@ -96,7 +98,9 @@ export default function Timeline({ events, compact, omitPhoto, byYear, gallery }
                   {speaker.linkHref && <a href={speaker.linkHref} target="_blank" rel="noreferrer">{speaker.linkLabel}</a>}
                 </p>
               )}
-              {to && <Link to={to} className="text-link">{t('events.readMore')} <Arrow /></Link>}
+              {to && <Link id={`recap-${id}`} to={to} state={{ fromEvents: byYear }} className="text-link">
+                {t('events.readMore')} <Arrow />
+              </Link>}
             </div>
           </article>
         );
