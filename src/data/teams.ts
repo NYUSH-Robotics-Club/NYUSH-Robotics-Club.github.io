@@ -10,6 +10,14 @@ interface Team<T extends TeamId> {
   logo: string;
   intro: LocalizedText;
   photoId: PhotoId<T>;
+  homeCover?: {
+    eventId: PhotoId<T | 'club'>;
+    img: string;
+    imgSmall: string;
+    imgW: number;
+    imgH: number;
+    focus: string;
+  };
   resultId: ResultId<T>;
   sources?: { label: LocalizedText; href: string }[];
 }
@@ -25,6 +33,15 @@ export const teams: { [T in TeamId]: Team<T> } = {
       zh: '我们为大疆机甲大师高校联盟赛打造步兵、英雄与哨兵机器人，参加 3V3 对抗赛。',
     },
     photoId: 'rmul-2026-jiangsu',
+    // 首页用全员大会合影原图，活动页保留竖版海报。
+    homeCover: {
+      eventId: 'all-member-meeting-2026',
+      img: '/images/events/2026-2027/all-member-meeting-group.webp',
+      imgSmall: '/images/events/2026-2027/all-member-meeting-group-700.webp',
+      imgW: 1400,
+      imgH: 933,
+      focus: '50% 90%',
+    },
     resultId: 'rmul-2026-jiangsu',
     sources: [
       {
