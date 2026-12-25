@@ -1,47 +1,38 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Hero from '../components/Hero';
-import SectionHead from '../components/SectionHead';
-import RecordEntry from '../components/RecordEntry';
-import { HERO_MEDIA } from '../data/media';
-import { competitionEvents, clubEvents } from '../data/events';
+import { useSearchParams } from 'react-router-dom';
+import Chapters from '../components/Chapters';
+import Timeline, { useEventGallery } from '../components/Timeline';
+import { timeline } from '../data/events';
+import { teams } from '../data/teams';
 import usePageTitle from '../hooks/usePageTitle';
 
-function Events() {
+const filters = ['all', 'robomaster', 'vexu', 'club'] as const;
+
+export default function Events() {
   const { t } = useTranslation();
   usePageTitle(t('events.title'));
-
-  // 一条时间线：比赛和奖项在一起，新的在前；工作坊和参访另起一段
-  const competitions = competitionEvents();
-  const club = clubEvents();
+  const [params, setParams] = useSearchParams();
+  const category = filters.find(filter => filter === params.get('team')) ?? 'all';
+  const events = timeline.filter(event => category === 'all' || category === event.team);
+  const gallery = useEventGallery(events);
+  const years = [...new Set(events.map(event => event.dateISO.slice(0, 4)))];
 
   return (
-    <>
-      <Hero media={HERO_MEDIA.members} title={t('events.title')} lead={t('events.lead')} short />
-
-      <section className="section">
-        <div className="shell">
-          <SectionHead note={t('events.competitionsNote')}>{t('events.competitions')}</SectionHead>
-          <div className="record">
-            {competitions.map((event) => (
-              <RecordEntry key={event.id} event={event} />
-            ))}
-          </div>
+    <div className="shell page events">
+      <Chapters items={years.map(year => ({ id: 'year-' + year, label: year }))} />
+      <header className="events__header">
+        <h1>{t('events.title')}</h1>
+        <div className="filters" role="group" aria-label={t('events.filter')}>
+          {filters.map(key => (
+            <button key={key} type="button" aria-pressed={category === key}
+              onClick={() => setParams(key === 'all' ? {} : { team: key }, { replace: true })}>
+              {key === 'all' || key === 'club' ? t(`events.${key}`) : teams[key].name}
+            </button>
+          ))}
         </div>
-      </section>
-
-      <section className="section">
-        <div className="shell">
-          <SectionHead note={t('events.pastNote')}>{t('events.pastEvents')}</SectionHead>
-          <div className="record">
-            {club.map((event) => (
-              <RecordEntry key={event.id} event={event} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      </header>
+      <h2 className="sr-only" aria-live="polite">{t('events.count', { count: events.length })}</h2>
+      <Timeline events={events} gallery={gallery} byYear />
+    </div>
   );
 }
-
-export default Events;

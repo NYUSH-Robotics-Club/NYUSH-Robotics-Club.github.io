@@ -1,109 +1,113 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import Hero from '../components/Hero';
-import SectionHead from '../components/SectionHead';
-import RecordEntry from '../components/RecordEntry';
-import { HERO_MEDIA } from '../data/media';
-import { competitionEvents } from '../data/events';
+import ParticleHero from '../components/ParticleHero';
+import Chapters from '../components/Chapters';
+import { Arrow, Directory, Email, WeChatQR } from '../components/Club';
+import { ExpandIcon, useLightbox } from '../components/Lightbox';
+import Timeline, { EventImage, Results, useEventGallery } from '../components/Timeline';
+import { eventById, timeline } from '../data/events';
+import { groups } from '../data/groups';
+import { recruitmentPoster } from '../data/socials';
+import { teams } from '../data/teams';
+import { useLang } from '../data/text';
 import usePageTitle from '../hooks/usePageTitle';
 
-const TEAMS = [
-  { to: '/vex-u-team', img: '/images/vex-u.png', name: 'VEX U', blurbKey: 'vexu.lead' },
-  {
-    to: '/robomaster-team',
-    img: '/images/Robomaster.png',
-    name: 'RoboMaster',
-    blurbKey: 'robomaster.lead',
-  },
-];
-
-function Home() {
-  const { t } = useTranslation();
-  usePageTitle();
-
-  // 比赛和奖项在同一条时间线上，新的在前
-  const record = competitionEvents();
-
+function Squads() {
+  const lang = useLang();
   return (
-    <>
-      <Hero media={HERO_MEDIA.home} title={t('home.title')} />
-
-      <section className="section">
-        <div className="shell">
-          <div className="lede">
-            <div className="lede__body">
-              <p>{t('home.body1')}</p>
+    <div className="squads">
+      {Object.values(teams).map(team => {
+        const highlight = eventById(team.resultId);
+        return (
+          <Link key={team.name} to={team.path} className="squad">
+            <div className="squad__cover">
+              <EventImage event={eventById(team.photoId)} />
             </div>
-            <div className="lede__body">
-              <p>{t('home.body2')}</p>
+            <div className="squad__title">
+              <img className="competition-mark" src={team.logo} alt="" loading="lazy" />
+              <h3>{team.name}{team.squad && <span> · {team.squad[lang]}</span>}</h3>
+              <span className="circle"><Arrow /></span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="shell">
-          <SectionHead note={t('home.recordNote')}>{t('home.recordTitle')}</SectionHead>
-          <div className="record">
-            {record.map((event) => (
-              <RecordEntry key={event.id} event={event} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="shell">
-          <SectionHead>{t('home.teamsTitle')}</SectionHead>
-          <div className="teams">
-            {TEAMS.map((team) => (
-              <Link key={team.to} to={team.to} className="team-tile">
-                <span className="team-tile__logo">
-                  <img
-                    src={team.img}
-                    alt=""
-                    width={160}
-                    height={160}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <strong>{team.name}</strong>
-                <span>{t(team.blurbKey)}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="shell">
-          <SectionHead>{t('home.joinTitle')}</SectionHead>
-          {/* 海报和「怎么加入 + 邮箱」并排：海报是竖的，单放左边的话
-              宽屏右边会空掉一大片 */}
-          <div className="join">
-            <figure className="poster">
-              <img
-                src="/images/robotics_club_poster.webp"
-                alt={t('home.posterAlt')}
-                width={1100}
-                height={1608}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div className="join__body">
-              <p>{t('home.joinBody')}</p>
-              <a className="email-link" href={`mailto:${t('footer.contactEmail')}`}>
-                {t('footer.contactEmail')}
-              </a>
+            <p>{team.intro[lang]}</p>
+            <div className="squad__highlight">
+              <span>{highlight.title[lang]}</span>
+              <Results event={highlight} featured />
             </div>
-          </div>
-        </div>
-      </section>
-    </>
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 
-export default Home;
+function Join() {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const { viewer, open } = useLightbox([{ src: recruitmentPoster, alt: t('home.posterAlt') }]);
+  return (
+    <section id="join" className="section" tabIndex={-1}>
+      <div className="shell split join">
+        <div>
+          <h2>{t('home.joinTitle')}</h2>
+          <p className="lead">{t('home.joinBody')}</p>
+          <ul className="directions" aria-label={t('home.groups')}>
+            {groups.map(group => <li key={group.name.en}>{group.name[lang]}</li>)}
+          </ul>
+          <Email />
+          <button type="button" className="text-link" onClick={open(recruitmentPoster)} aria-haspopup="dialog">
+            {t('home.poster')} <ExpandIcon />
+          </button>
+        </div>
+        <figure className="join__code">
+          <WeChatQR />
+          <figcaption>{t('wechat.lead')}</figcaption>
+        </figure>
+      </div>
+      {viewer}
+    </section>
+  );
+}
+
+export default function Home() {
+  const { t } = useTranslation();
+  usePageTitle();
+  const latest = timeline.slice(0, 4);
+  const gallery = useEventGallery(latest);
+  return (
+    <>
+      <ParticleHero />
+      <Chapters afterHero items={[
+        { id: 'overview', label: t('home.overview') },
+        { id: 'teams', label: t('home.teamsTitle') },
+        { id: 'latest', label: t('home.recordTitle') },
+        { id: 'join', label: t('home.joinTitle') },
+      ]} />
+      <section id="overview" className="section" tabIndex={-1}>
+        <div className="shell split overview">
+          <div>
+            <h2>{t('home.overview')}</h2>
+            <p className="lead">{t('home.intro')}</p>
+            <Link to="/about" className="text-link">{t('home.about')} <Arrow /></Link>
+          </div>
+          <Directory />
+        </div>
+      </section>
+      <section id="teams" tabIndex={-1} className="section">
+        <div className="shell">
+          <h2>{t('home.teamsTitle')}</h2>
+          <Squads />
+        </div>
+      </section>
+      <section id="latest" className="section" tabIndex={-1}>
+        <div className="shell">
+          <div className="section-title">
+            <h2>{t('home.recordTitle')}</h2>
+            <Link to="/events" className="text-link">{t('home.allEvents')} <Arrow /></Link>
+          </div>
+          <Timeline events={latest} gallery={gallery} compact />
+        </div>
+      </section>
+      <Join />
+    </>
+  );
+}

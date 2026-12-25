@@ -1,17 +1,24 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
-/**
- * 路由切换后回到页面顶部。
- * 之前用 BrowserRouter 但没有这个组件，从首页滚到很下面再点导航，
- * 新页面会停在同样的滚动位置，看起来像是「页面没加载出来」。
- */
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { key, hash, pathname } = useLocation();
+  const previous = useRef(pathname);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname]);
+    // Runs inside Suspense so that lazy route targets have already mounted.
+    const changed = previous.current !== pathname;
+    previous.current = pathname;
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView();
+      return;
+    }
+    // A click on Home or the logo can change only the history key.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (changed) document.getElementById('main')?.focus({ preventScroll: true });
+  }, [key, hash, pathname]);
 
   return null;
 }

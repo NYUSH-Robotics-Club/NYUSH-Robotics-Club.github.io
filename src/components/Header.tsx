@@ -1,110 +1,131 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { dragon } from '../data/brand';
 
 const LINKS = [
-  { to: '/', key: 'nav.home', end: true },
+  { to: '/', key: 'nav.home' },
   { to: '/about', key: 'nav.about' },
   { to: '/events', key: 'nav.events' },
   { to: '/contact', key: 'nav.contact' },
 ];
 
+function Navigation({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <nav aria-label={t('nav.primary')} className="site-nav">
+      {LINKS.map(({ to, key }) => (
+        <NavLink key={to} to={to} onClick={onNavigate}>{t(key)}</NavLink>
+      ))}
+    </nav>
+  );
+}
+
 function Header() {
   const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
+  const header = useRef<HTMLElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hasHero, setHasHero] = useState(true);
-  const location = useLocation();
-
-  useEffect(() => setOpen(false), [location.pathname]);
+  const [solid, setSolid] = useState(false);
+  const close = () => drawer.current?.close();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    close();
+    const desktop = matchMedia('(min-width: 821px)');
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
+  }, [pathname]);
+
+  // Lazy routes can replace the loading placeholder after the header mounts.
+  useEffect(() => {
+    const main = document.getElementById('main')!;
+    const bar = header.current!;
+    let visibility: IntersectionObserver | undefined;
+    const observeHero = () => {
+      visibility?.disconnect();
+      const hero = main.querySelector('.hero');
+      if (!hero) {
+        setSolid(true);
+        return;
+      }
+      visibility = new IntersectionObserver(([entry]) => setSolid(!entry.isIntersecting), {
+        rootMargin: `-${bar.offsetHeight}px 0px 0px`,
+      });
+      visibility.observe(hero);
+    };
+    const routes = new MutationObserver(observeHero);
+    const resize = new ResizeObserver(observeHero);
+    routes.observe(main, { childList: true });
+    resize.observe(bar);
+    return () => {
+      routes.disconnect();
+      resize.disconnect();
+      visibility?.disconnect();
+    };
   }, []);
 
-  // 没有头图的页面（404、二维码）白字会落在白底上，
-  // 所以检测页面里有没有 .hero，没有就直接用白底黑字。
-  // 路由是懒加载的，内容挂载晚于本组件，用 MutationObserver 监听。
-  useEffect(() => {
-    const main = document.getElementById('main');
-    if (!main) return;
-    const check = () => setHasHero(Boolean(main.querySelector('.hero')));
-    check();
-    const observer = new MutationObserver(check);
-    observer.observe(main, { childList: true, subtree: true });
-    return () => observer.disconnect();
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  const switchLanguage = () => {
-    i18n.changeLanguage(i18n.language === 'zh' ? 'en' : 'zh');
-  };
-
   return (
-    <header className={`site-header${scrolled || open || !hasHero ? ' is-solid' : ''}`}>
-      <a className="skip-link" href="#main">
-        {t('nav.skipToContent')}
-      </a>
-
-      <Link to="/" className="site-header__logo">
-        <img
-          src="/images/nyush-logo.webp"
-          alt="NYU Shanghai"
-          width={448}
-          height={101}
-          decoding="async"
-        />
+    <header ref={header} className={`site-header${solid ? ' is-solid' : ''}`}>
+      <a className="skip-link" href="#main">{t('nav.skipToContent')}</a>
+      <Link to="/" className="site-header__logo" aria-label={t('nav.clubHome')}>
+        <span className="site-header__dragon">
+          <img src={dragon.src} width={1116} height={1116} alt="" decoding="async" />
+        </span>
+        <span className="site-header__divider" aria-hidden="true" />
+        <img src="/images/nyush-logo.webp" alt={t('nav.school')} width={448} height={101} />
       </Link>
 
-      <button
-        type="button"
-        className={`site-header__toggle${open ? ' is-open' : ''}`}
-        aria-expanded={open}
-        aria-controls="site-nav"
-        aria-label={open ? t('nav.closeMenu') : t('nav.menu')}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
-      </button>
+      <Navigation />
 
-      <nav id="site-nav" className={`site-nav${open ? ' is-open' : ''}`}>
-        <ul>
-          {LINKS.map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) => (isActive ? 'is-active' : undefined)}
-              >
-                {t(link.key)}
-              </NavLink>
-            </li>
-          ))}
-          <li>
-            <button
-              type="button"
-              onClick={switchLanguage}
-              className="language-switch"
-              aria-label={i18n.language === 'zh' ? 'Switch to English' : '切换到中文'}
-            >
-              {i18n.language === 'zh' ? 'EN' : '中文'}
-            </button>
-          </li>
-        </ul>
-      </nav>
+      <div className="site-header__actions">
+        <button
+          type="button"
+          onClick={() => i18n.changeLanguage(i18n.language === 'zh' ? 'en' : 'zh')}
+          className="language-switch"
+          aria-label={`${t('nav.otherLanguage')} · ${t('nav.switchLanguage')}`}
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <ellipse cx="12" cy="12" rx="4.3" ry="9.5" />
+            <path d="M2.5 12h19" />
+          </svg>
+          <span lang={i18n.language === 'zh' ? 'en' : 'zh-CN'}>{t('nav.otherLanguage')}</span>
+        </button>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          aria-controls="site-drawer"
+          aria-label={t('nav.menu')}
+          onClick={() => {
+            drawer.current?.showModal();
+            setOpen(true);
+          }}
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M1 8h20M1 14h20" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </button>
+      </div>
+      <dialog
+        ref={drawer}
+        id="site-drawer"
+        className="site-drawer"
+        aria-label={t('nav.menu')}
+        onClose={() => setOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+      >
+        <div>
+          <button type="button" className="menu-toggle" onClick={close} aria-label={t('nav.closeMenu')}>
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+              <path d="M4 4l14 14M18 4L4 18" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </button>
+          <Navigation onNavigate={close} />
+        </div>
+      </dialog>
     </header>
   );
 }

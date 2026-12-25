@@ -1,191 +1,53 @@
-# NYU Shanghai Robotics Club Website
+# NYU Shanghai Robotics Club
 
-Source for the club website, built with [React](https://react.dev/) and
-[TypeScript](https://www.typescriptlang.org/) on [Vite](https://vitejs.dev/).
-Deployed to GitHub Pages at <https://www.nyushrobotics.club/>.
+Source for [nyushrobotics.club](https://www.nyushrobotics.club/), built with React 18, TypeScript, Vite, React Router and react-i18next.
 
-## Project structure
+**[社团日常维护指南](MAINTENANCE.md)** covers results, photos, working groups, recruitment posters and the official WeChat QR code.
 
-```
-.
-├── public/            # static assets copied as-is
-│   ├── images/        # WebP images (originals live outside the repo, see Assets)
-│   ├── videos/        # re-encoded hero videos + poster frames
-│   └── fonts/         # self-hosted Archivo variable font
-├── src/
-│   ├── components/    # shared UI (header, footer, hero, entry, record row…)
-│   ├── data/          # events.ts, media.ts — content lives here
-│   ├── pages/         # one file per route
-│   ├── i18n/          # en.json / zh.json + i18next setup
-│   ├── hooks/         # usePageTitle
-│   ├── styles.css     # the single stylesheet, bundled by Vite
-│   └── main.tsx       # entry point
-├── index.html
-└── package.json
+## Local development
+
+Use Node 20 to match GitHub Actions.
+
+```sh
+npm ci
+npm run dev
 ```
 
-## Development
+Check types independently before building. Vite transpiles TypeScript without checking it.
 
-```bash
-npm install      # install deps
-npm run dev      # dev server with HMR
-npm run build    # production build
-npm run preview  # preview the production build
+```sh
+npx tsc --noEmit
+npm run build
+npm run preview
 ```
 
-## Design system
+## Editing the site
 
-The visual language is taken from **real robotics and engineering company sites**
-(Boston Dynamics, RoboMaster) rather than from generic landing-page conventions.
-The shared grammar of that genre is:
-
-- **Full-bleed media leads.** The hero is video or a large photo, ~76vh tall, and the
-  imagery carries the page. Text is the supporting layer, not the structure.
-- **A quiet top bar.** Logo + four links. It becomes translucent-black with a hairline
-  only after you scroll. No CTA clutter.
-- **Type does the shouting.** Headings are large, heavy and tightly tracked
-  (weight 700, `letter-spacing: -0.032em`); body copy stays calm at 17px/1.65.
-- **Structure is white space plus a 1px hairline.** Not outlined boxes, not cards.
-- **One accent colour, used twice.** `--accent` (the club mark's violet, flattened)
-  appears on interactive text and on *awarded* results. Nothing else is coloured.
-- **Pill buttons.** White pill on dark, exactly as both reference sites do it.
-
-### Rules to keep
-
-| Don't | Do |
+| File | Responsibility |
 | --- | --- |
-| gradient accents, glows, `background-clip: text` headings | flat ink on near-black |
-| glassmorphism panels | flat `--bg-2` / `--surface` |
-| emoji as icons (🥈 🥉) | the award named in the accent colour |
-| all-caps tracked eyebrows above headings | heading alone |
-| tinted purple "fake black" | neutral near-black `#0b0c0e` |
-| outlined 2px boxes around content blocks | white space + hairline |
-| numbered markers, `→` appended to links, `A · B · C` meta | plain sentences |
-| fade-and-slide-up on every section | one hero entrance, nothing else |
+| [src/data/events.ts](src/data/events.ts) | Bilingual event records, dates, photos, awards, regional rankings and match results. The home page shows the four latest records. |
+| [src/data/teams.ts](src/data/teams.ts) | Competition marks, links, team introductions and typed references to the event used for each cover and featured result. |
+| [src/data/groups.ts](src/data/groups.ts) | Working group names, descriptions and display order. |
+| [src/data/socials.ts](src/data/socials.ts) | Social links, email and recruitment assets. Keep organization metadata in index.html in sync. |
+| [src/i18n](src/i18n) | Matching English and Chinese UI strings, including accessible names. |
+| [src/styles.css](src/styles.css) and [src/content.css](src/content.css) | Global tokens, self-hosted Archivo, navigation, particle hero, footer and content layouts. |
 
-`prefers-reduced-motion` disables the hero animation and pauses the autoplaying video.
+[Timeline](src/components/Timeline.tsx) renders a single reverse-chronological list. Keep formal prizes in `awards`, rankings in `ranking` and individual wins in `match`. The [gallery](src/components/Lightbox.tsx) opens full-size originals from the current selection. The image button and any detail link are separate controls.
 
-### Type
+The home hero uses native WebGL2 with a Canvas 2D fallback. Reduced motion shows a static frame. The previous video files remain under `public/videos/` and the contact page uses the campus poster frame. The site loads no autoplay video. Keep the Archivo font local for visitors in mainland China.
 
-One variable family, **Archivo** (`public/fonts/archivo-latin.woff2`, 88 KB):
-headings at normal width / 700; body at 100% / 400; dates and counts at 88% width with
-`tabular-nums`. Load the *standard* axis file — the weight-only build silently drops
-the width axis.
+### Assets and sources
 
-Self-host it. Do **not** switch to the Google Fonts CDN: it is unreliable from mainland
-China, which is most of the club's audience. CJK falls back to the system stack.
+- [Official branding](https://github.com/NYUSH-Robotics-Club/nyush-robotics-branding) supplies the mechanical dragon, PCB crest, horizontal lockup, VEX U white SVG and transparent RoboMaster mark. Lossless WebP assets and SVGs live in `public/images/brand/`. Check the crop in [brand.ts](src/data/brand.ts) and the header CSS when changing the square dragon artwork.
+- For event images, the optional small variant must be 700 pixels wide. Use the actual full-size dimensions in `events.ts` and URL-safe filenames. The club's original media archive is kept outside the site repository.
+- RoboMaster 2026 references include the [award list](https://www.robomaster.com/zh-CN/resource/pages/announcement/1913), [individual robot awards](https://www.robomaster.com/zh-CN/resource/pages/announcement/1916) and [entry list](https://www.robomaster.com/zh-CN/resource/pages/announcement/1904).
 
-### Accessibility
+## GitHub Pages
 
-Every text/background pair meets WCAG AA (≥ 4.5:1), including hover states and the
-darkest surface (`--surface`). If you change a background, re-check `--text-3` — it is
-the tightest pair in the palette.
+Pushing to `main` runs [deploy.yml](.github/workflows/deploy.yml) and publishes `dist/`. Preview locally while reviewing changes.
 
-## Details worth not breaking
-
-- Each route sets its own `document.title` via `usePageTitle()`.
-- Route chunks are lazy, so the `<Suspense>` fallback matters. Don't turn it into
-  an empty div.
-- GitHub Pages is static hosting with **no server-side rewrite**. Deep links work
-  because the build emits a real file for every route:
-  `dist/<route>/index.html` (plus `dist/404.html` for anything else). Only having
-  `404.html` is not enough — the page renders, but the server answers **HTTP 404**,
-  so search engines treat every subpage as missing.
-  **Adding a route means adding it to `ROUTES` in `vite.config.ts`**, or it will 404
-  in production. CI checks each one on every build.
-- Unknown URLs are served `404.html` with a genuine 404 status; `NotFound` also
-  injects `<meta name="robots" content="noindex">` as a second line of defence.
-- URLs are canonical **with a trailing slash** (`/events/`); `/events` gets a 301
-  from Pages. `public/sitemap.xml` must match.
-- Event images ship two sizes (`-700.webp` + full) wired through `srcSet` by
-  `RecordEntry.tsx` via `srcSetFor()` in `data/asset.ts`. Regenerate the small
-  variant for new photos, and keep filenames URL-safe — `srcSet` is comma
-  separated, so a comma in a filename silently truncates the URL.
-- The NYU Shanghai logo in `public/images/` is the **white** version. On the light
-  header it is inverted with `filter: brightness(0)`.
-
-## Deployment
-
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes
-`dist/` to GitHub Pages.
-
-`vite.config.ts` emits `dist/<route>/index.html` for every route in `ROUTES`, plus
-`dist/404.html`. Without it GitHub returns its own 404 for deep links like `/events`.
-**Do not remove the `spa-static-routes` plugin, and keep its `ROUTES` list in sync
-with `App.tsx`.**
-
-## Assets
-
-| Folder | Before | After |
-| --- | --- | --- |
-| `public/images` | 114 MB | 3.3 MB |
-| `public/videos` | 93 MB | 9.8 MB |
-| `public/fonts` | — | 88 KB (one variable file) |
-
-Originals are kept **outside** the repository, in
-`../NYUSH-Robotics-Club-assets-original/`. When adding a photo:
-
-```bash
-# event photo: max width 1400, plus a 700px card variant
-cwebp -q 80 -resize 1400 0 new.jpg -o public/images/new.webp
-cwebp -q 79 -resize 700 0 new.jpg -o public/images/new-700.webp
-```
-
-Hero video: 1600 px wide, H.264, CRF 26–30, no audio, plus a poster frame.
-
-```bash
-ffmpeg -i in.mp4 -vf scale=1600:-2 -c:v libx264 -preset slow -crf 28 \
-  -pix_fmt yuv420p -an -movflags +faststart public/videos/out.mp4
-ffmpeg -i public/videos/out.mp4 -frames:v 1 public/videos/out-poster.webp
-```
-
-## Internationalization
-
-`src/i18n/en.json` and `zh.json`. Missing keys fall back to English silently, so
-**keep both files in sync** — a missing translation does not error, it just shows
-English.
-
-## Content model
-
-All club content lives in **`src/data/events.ts`** — bilingual, one entry per
-competition or club activity.
-
-**Awards belong to the competition they were won at**, not to a separate list:
-
-```ts
-{
-  id: 'rmul-2026-jiangsu',
-  team: 'robomaster',
-  kind: 'competition',
-  dateISO: '2026-03-27',        // also the sort key
-  title: { en: '…', zh: '…' },
-  awards: [                     // optional — omit when nothing was won
-    { prize: {…}, name: {…}, detail: {…}, top: true },
-  ],
-  body: [{ en: '…', zh: '…' }],
-}
-```
-
-Everything is rendered **newest first** by `dateISO`. Keep it that way: the home
-page, `/events`, `/vex-u-team` and `/robomaster-team` all read this one file
-through `competitionEvents()`, `clubEvents()` and `eventsByTeam()`, so a
-competition and its awards can never drift apart.
-
-`top: true` marks the best result of a season; that is the only thing the accent
-colour is used for on those pages.
-
-### RoboMaster results
-
-Checked against the official announcements:
-
-- [RMUL 2026 award list](https://www.robomaster.com/zh-CN/resource/pages/announcement/1913)
-- [RMUL 2026 individual robot awards](https://www.robomaster.com/zh-CN/resource/pages/announcement/1916)
-- [RMUL 2026 entry list](https://www.robomaster.com/zh-CN/resource/pages/announcement/1904)
-
-The Xi'an and SJTU VEX U results are placements, not awards (7th in Asia; a win
-against SMP2) — they are recorded in `body` and deliberately carry no `awards`
-entry. Don't add honours that cannot be traced to a source.
+Pages serves static files. The `spaRoutes()` plugin in [vite.config.ts](vite.config.ts) writes a real `dist/<route>/index.html` for each of the seven non-root routes plus `dist/404.html`. Unknown paths render the noindex page. When adding routes, update [App.tsx](src/App.tsx), the Vite list, CI checks and [sitemap.xml](public/sitemap.xml) together. The sitemap uses trailing slashes.
 
 ## License
 
-Intended for the NYU Shanghai Robotics Club; no license specified yet.
+Intended for the NYU Shanghai Robotics Club. No license specified yet.

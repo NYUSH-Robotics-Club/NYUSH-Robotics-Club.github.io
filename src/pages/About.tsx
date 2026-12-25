@@ -1,53 +1,51 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Hero from '../components/Hero';
-import SectionHead from '../components/SectionHead';
-import { HERO_MEDIA } from '../data/media';
+import { Link } from 'react-router-dom';
+import { Arrow, Directory, Email } from '../components/Club';
+import Chapters from '../components/Chapters';
+import { chip } from '../data/brand';
+import { eventById } from '../data/events';
+import { EventImage } from '../components/Timeline';
 import usePageTitle from '../hooks/usePageTitle';
 
-function About() {
+export default function About() {
   const { t } = useTranslation();
   usePageTitle(t('about.title'));
-
   return (
     <>
-      <Hero media={HERO_MEDIA.about} title={t('about.title')} lead={t('about.lead')} short />
-
-      <section className="section">
-        <div className="shell">
-          <div className="lede">
-            <p className="lede__statement">{t('about.missionTitle')}</p>
-            <div className="lede__body">
-              <p>{t('about.missionBody')}</p>
-            </div>
+      <Chapters items={[
+        { id: 'club', label: t('about.title') },
+        { id: 'groups', label: t('home.groups') },
+        { id: 'connect', label: t('about.contactTitle') },
+      ]} />
+      <div className="shell page" id="club" tabIndex={-1}>
+        <div className="feature">
+          <header>
+            <img src={chip} alt="" className="chip" width="92" height="92" />
+            <h1>{t('about.title')}</h1>
+            <p className="lead">{t('about.missionBody')}</p>
+          </header>
+          <div className="photo"><EventImage event={eventById('involvement-fair-2024')} wide /></div>
+        </div>
+      </div>
+      <section className="section" id="groups" tabIndex={-1}>
+        <div className="shell split overview">
+          <div>
+            <h2>{t('about.structureTitle')}</h2>
+            <p className="lead">{t('about.structureBody')}</p>
+            <Link to="/#join" className="text-link">{t('home.join')} <Arrow /></Link>
           </div>
+          <Directory />
         </div>
       </section>
-
-      <section className="section">
-        <div className="shell">
-          <div className="lede">
-            <p className="lede__statement">{t('about.structureTitle')}</p>
-            <div className="lede__body">
-              <p>{t('about.structureBody')}</p>
-            </div>
+      <section className="section" id="connect" tabIndex={-1}>
+        <div className="shell split">
+          <h2>{t('about.contactTitle')}</h2>
+          <div>
+            <p className="lead">{t('about.contactBody')}</p>
+            <Email />
           </div>
-        </div>
-      </section>
-
-      <section className="section band">
-        <div className="shell">
-          <SectionHead>{t('about.contactTitle')}</SectionHead>
-          <p className="section__note">{t('about.contactBody')}</p>
-          <p className="mt-6">
-            <a className="email-link" href={`mailto:${t('footer.contactEmail')}`}>
-              {t('footer.contactEmail')}
-            </a>
-          </p>
         </div>
       </section>
     </>
   );
 }
-
-export default About;

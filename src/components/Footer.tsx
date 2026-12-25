@@ -1,19 +1,9 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-
-const SOCIALS = [
-  {
-    href: 'https://www.linkedin.com/company/robotics-club-at-nyu-shanghai',
-    icon: '/images/Linkedin.webp',
-    label: 'LinkedIn',
-  },
-  {
-    href: 'https://www.instagram.com/nyush_robotics_club/',
-    icon: '/images/Instagram.webp',
-    label: 'Instagram',
-  },
-];
+import { chip } from '../data/brand';
+import { email } from '../data/socials';
+import { teams } from '../data/teams';
+import SocialIcons from './SocialIcons';
 
 function Footer() {
   const { t } = useTranslation();
@@ -23,44 +13,25 @@ function Footer() {
     <footer className="site-footer">
       <div className="shell">
         <div className="site-footer__inner">
-          <div>
-            <p className="site-footer__name">{t('home.title')}</p>
-            <a href={`mailto:${t('footer.contactEmail')}`}>{t('footer.contactEmail')}</a>
+          <div className="site-footer__brand">
+            <img src={chip} alt="" width={1261} height={1261} loading="lazy" decoding="async" />
+            <div>
+              <p className="site-footer__name">{t('home.title')}</p>
+              <a href={`mailto:${email}`}>{email}</a>
+            </div>
           </div>
 
-          <nav className="site-footer__nav">
+          <nav className="site-footer__nav" aria-label={t('footer.links')}>
             <Link to="/about">{t('nav.about')}</Link>
             <Link to="/events">{t('nav.events')}</Link>
-            <Link to="/vex-u-team">VEX U</Link>
-            <Link to="/robomaster-team">RoboMaster</Link>
+            <Link to={teams.vexu.path}>{teams.vexu.name}</Link>
+            <Link to={teams.robomaster.path}>{teams.robomaster.name}</Link>
             <Link to="/contact">{t('nav.contact')}</Link>
           </nav>
 
           <div className="site-footer__social">
             <span>{t('footer.followUs')}</span>
-            <div className="social-media">
-              {SOCIALS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                >
-                  <img src={social.icon} alt="" width={30} height={30} loading="lazy" decoding="async" />
-                </a>
-              ))}
-              <Link to="/wechat-code" aria-label={t('footer.wechat')}>
-                <img
-                  src="/images/WeChat.webp"
-                  alt=""
-                  width={30}
-                  height={30}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Link>
-            </div>
+            <SocialIcons />
           </div>
 
           <p className="site-footer__legal">

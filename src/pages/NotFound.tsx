@@ -1,16 +1,14 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import usePageTitle from '../hooks/usePageTitle';
-
-const SITE_NAME = 'NYU Shanghai Robotics Club';
+import { chip } from '../data/brand';
 
 function NotFound() {
   const { t } = useTranslation();
   usePageTitle(t('notFound.title'));
 
-  // GitHub Pages 的 SPA 兜底会把 404.html（= index.html）以 200 返回，
-  // 任何乱敲的地址都会被搜索引擎当成正常页面收录。这里显式声明不索引。
+  // 避免搜索引擎收录未知路径。
   useEffect(() => {
     const meta = document.createElement('meta');
     meta.name = 'robots';
@@ -22,11 +20,12 @@ function NotFound() {
   }, []);
 
   return (
-    <div className="not-found">
-      <p className="not-found__code">{SITE_NAME}</p>
+    <div className="shell page center-page">
+      <img src={chip} alt="" width="100" height="100" />
+      <span className="error-code data">404</span>
       <h1>{t('notFound.title')}</h1>
-      <p>{t('notFound.body')}</p>
-      <Link className="btn btn--ghost" to="/">
+      <p className="lead">{t('notFound.body')}</p>
+      <Link className="btn" to="/">
         {t('notFound.back')}
       </Link>
     </div>

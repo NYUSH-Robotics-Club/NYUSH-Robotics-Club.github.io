@@ -28,7 +28,7 @@ export interface EventAward {
 }
 
 export interface SpeakerInfo {
-  name: string;
+  name: LocalizedText;
   affiliation: LocalizedText;
   linkLabel?: string;
   linkHref?: string;
@@ -45,7 +45,12 @@ export interface ClubEvent {
   dateISO: string;
   title: LocalizedText;
   /** 这场比赛的奖项；没拿奖就省略 */
-  awards?: EventAward[];
+  awards?: readonly EventAward[];
+  /** 区域排名或单场比赛结果。与奖项分开呈现。 */
+  ranking?: LocalizedText;
+  match?: LocalizedText;
+  /** 可选的缩略图焦点，原图在灯箱中完整显示 */
+  focus?: string;
   /** 卡片配图；暂无合适照片时留空 */
   img?: string;
   /**
@@ -56,13 +61,13 @@ export interface ClubEvent {
   imgW?: number;
   imgH?: number;
   imgAlt?: LocalizedText;
-  body: LocalizedText[];
+  body: readonly LocalizedText[];
   speaker?: SpeakerInfo;
-  /** 卡片整体可点击时指向的内部路由 */
+  /** 详情链接，与图片按钮分离 */
   to?: string;
 }
 
-export const EVENTS: ClubEvent[] = [
+export const EVENTS = [
   {
     id: 'rmul-2026-jiangsu',
     team: 'robomaster',
@@ -73,6 +78,7 @@ export const EVENTS: ClubEvent[] = [
       en: 'RoboMaster University League 2026 – Jiangsu Station',
       zh: 'RoboMaster 2026 机甲大师高校联盟赛 · 江苏站',
     },
+    focus: '50% 78%',
     img: '/images/robomaster-team.webp',
     imgSmall: '/images/robomaster-team-700.webp',
     imgW: 1400,
@@ -113,18 +119,19 @@ export const EVENTS: ClubEvent[] = [
     date: { en: 'Jan 24–25, 2026', zh: '2026年1月24–25日' },
     dateISO: '2026-01-24',
     title: { en: 'VEX U Competition – SJTU', zh: 'VEX U 上海交大站比赛' },
+    match: { en: 'Win against SMP2', zh: '战胜 SMP2' },
     img: '/images/events/2025-2026/sjtu.webp',
     imgSmall: '/images/events/2025-2026/sjtu-700.webp',
     imgW: 1400,
     imgH: 933,
     imgAlt: {
-      en: 'VEX U competition hosted by Shanghai Jiao Tong University',
-      zh: '上海交通大学主办的 VEX U 比赛现场',
+      en: 'NYU Shanghai’s VEX U robot on the field at Shanghai Jiao Tong University',
+      zh: '上海交大站的上纽大 VEX U 机器人',
     },
     body: [
       {
-        en: 'From January 24 to 25, 2026, our team participated in the VEX U competition hosted by Shanghai Jiao Tong University. During the two-day event, we competed against multiple strong teams and achieved a notable victory against SMP2. The competition provided valuable experience in high-intensity match execution, strategy adjustment, and team coordination, contributing significantly to our technical growth and competitive development.',
-        zh: '2026 年 1 月 24 日至 25 日，我们参加了上海交通大学主办的 VEX U 比赛。两天的赛程里我们与多支强队交手，并赢下了对 SMP2 的一场关键比赛。高强度的对抗让我们在临场操作、战术调整和团队配合上都积累了经验，对队伍的技术成长帮助很大。',
+        en: 'At Shanghai Jiao Tong University, we faced several teams over two days. Between matches we adjusted our strategy and worked on timing and coordination on the field.',
+        zh: '在上海交通大学的两天赛程里，我们与多支队伍交手，在每场比赛后调整战术，磨合操作节奏与场上配合。',
       },
     ],
   },
@@ -138,6 +145,7 @@ export const EVENTS: ClubEvent[] = [
       en: 'VEX Robotics Asian Open Grand Finals – Xi’an',
       zh: 'VEX 机器人亚洲公开赛总决赛 · 西安',
     },
+    ranking: { en: '7th in Asia', zh: '亚洲区第 7' },
     img: '/images/events/2025-2026/vex-asian-open-xian.webp',
     imgSmall: '/images/events/2025-2026/vex-asian-open-xian-700.webp',
     imgW: 1400,
@@ -148,8 +156,8 @@ export const EVENTS: ClubEvent[] = [
     },
     body: [
       {
-        en: 'From January 1 to 3, 2026, the 2025-2026 VEX Robotics Asian Open Grand Finals was held in Xi’an, bringing together nearly 700 teams. The NYU Shanghai Robotics Club competed in the VEX U division and ranked 7th in the Asian region. After months of preparation on hardware optimization, software development, and strategy refinement, the team performed strongly in the group stage with key wins against CZTU and HITSZ7, advancing to the elimination rounds, where they faced the experienced U.S. team BAD.',
-        zh: '2026 年 1 月 1 日至 3 日，2025-2026 赛季 VEX 机器人亚洲公开赛总决赛在西安举行，近 700 支队伍参赛。上海纽约大学机器人俱乐部参加 VEX U 组别，最终位列亚洲区第 7。经过数月在硬件优化、软件开发与战术打磨上的准备，队伍在小组赛阶段表现强势，先后战胜 CZTU 和 HITSZ7 晋级淘汰赛，并在淘汰赛对阵经验丰富的美国战队 BAD。',
+        en: 'Nearly 700 teams took part in the 2025–26 finals in Xi’an. After months of refining the hardware, software and strategy, our VEX U team beat CZTU and HITSZ7 in the group stage and faced the US team BAD in the elimination rounds.',
+        zh: '2025–26 赛季西安总决赛有近 700 支队伍参赛。经过数月的硬件优化、软件开发和战术打磨，我们在 VEX U 组别的小组赛中先后战胜 CZTU 和 HITSZ7，晋级淘汰赛后对阵美国战队 BAD。',
       },
     ],
   },
@@ -167,8 +175,8 @@ export const EVENTS: ClubEvent[] = [
     imgAlt: { en: 'VEX U competition in Beijing', zh: 'VEX U 北京站比赛现场' },
     body: [
       {
-        en: 'From December 18 to 21, 2025, our team participated in the VEX U competition in Beijing. While we did not secure a podium finish, the event offered invaluable opportunities to evaluate and refine our robot’s design and performance. Competing against highly skilled teams allowed us to systematically identify areas for improvement in both hardware and control systems. We subsequently implemented targeted optimizations, resulting in marked enhancements in the robot’s reliability and overall functionality.',
-        zh: '2025 年 12 月 18 日至 21 日，我们参加了在北京举行的 VEX U 比赛。虽然没能站上领奖台，但这次比赛给了我们难得的检验机会。与强队交手让我们系统地发现了硬件和控制系统上的短板，赛后我们针对性地做了优化，机器人的稳定性和整体表现都有明显提升。',
+        en: 'We missed a podium finish in Beijing. The matches exposed weaknesses in our hardware and controls. Testing and tuning both systems after the event made the robot more reliable.',
+        zh: '北京站我们没能登上领奖台。比赛暴露了硬件和控制系统的短板，赛后我们逐项测试和调整，改善了机器人的稳定性。',
       },
     ],
   },
@@ -200,8 +208,8 @@ export const EVENTS: ClubEvent[] = [
     },
     body: [
       {
-        en: 'From December 29th to January 1st, the NYU Shanghai Robotics Club earned an impressive second prize at the VEX Asia Open Signature Event. The competition welcomed over 500 elite teams from China, Macao, Hong Kong, the United States, Singapore, and the UAE. Both NYU Shanghai teams advanced through the group stages, demonstrating exceptional skill and perseverance.',
-        zh: '2024 年 12 月 29 日至 2025 年 1 月 1 日，上海纽约大学机器人俱乐部在 VEX 机器人亚洲公开赛国际签名赛上获得二等奖。赛事汇聚了来自中国、澳门、香港、美国、新加坡和阿联酋的 500 余支队伍。上纽大的两支队伍均从小组赛出线，展现出扎实的技术和顽强的作风。',
+        en: 'Both NYU Shanghai teams advanced from the group stage.',
+        zh: '上海纽约大学的两支队伍均从小组赛出线。',
       },
     ],
   },
@@ -233,8 +241,8 @@ export const EVENTS: ClubEvent[] = [
     },
     body: [
       {
-        en: 'On December 22, 2024, the NYU Shanghai Robotics Club received the Promising Award at the SJTU VEX Elite Invitational Competition. The event featured 29 teams from 17 top universities including SJTU, Xi’an Jiaotong University, Tongji University, and HIT Shenzhen. This recognition highlights the club’s dedication to innovation and collaboration in competitive robotics.',
-        zh: '2024 年 12 月 22 日，上海纽约大学机器人俱乐部在上海交通大学 VEX 精英邀请赛上获得潜力奖。赛事共有来自上海交大、西安交通大学、同济大学、哈工大（深圳）等 17 所高校的 29 支队伍参加。这个奖项是对社团在竞赛机器人上持续投入与协作的肯定。',
+        en: 'We competed in the university division at Shanghai Jiao Tong University.',
+        zh: '社团队员在上海交通大学参加了大学组比赛。',
       },
     ],
   },
@@ -245,13 +253,14 @@ export const EVENTS: ClubEvent[] = [
     date: { en: 'Dec 8, 2025', zh: '2025年12月8日' },
     dateISO: '2025-12-08',
     title: { en: 'SJTU Professor Lecture', zh: '上海交大教授讲座' },
+    focus: '50% 32%',
     img: '/images/events/2025-2026/sjtu-prof-lecture.webp',
     imgSmall: '/images/events/2025-2026/sjtu-prof-lecture-700.webp',
     imgW: 1080,
     imgH: 1350,
     imgAlt: {
-      en: 'Professor Chuntao Leng giving a lecture at NYU Shanghai',
-      zh: '冷春涛教授在上海纽约大学做讲座',
+      en: 'Poster for Professor Chuntao Leng’s robotics seminar at NYU Shanghai',
+      zh: '冷春涛教授在上海纽约大学举办的机器人讲座海报',
     },
     body: [
       {
@@ -272,13 +281,13 @@ export const EVENTS: ClubEvent[] = [
     imgW: 1400,
     imgH: 837,
     imgAlt: {
-      en: 'Children designing their own creations at the 3D printing workshop',
-      zh: '孩子们在 3D 打印工作坊里设计自己的作品',
+      en: 'Poster for the club’s 3D printing workshop',
+      zh: '社团 3D 打印工作坊海报',
     },
     body: [
       {
-        en: 'On Nov 6, 2025, our robotics team hosted an engaging 3D Printing Workshop that brought innovation to life. Over 20 curious and enthusiastic children joined us to explore the fascinating world of 3D printing. After learning the fundamentals, they turned theory into practice by designing their very own creations. It was an inspiring experience that united young minds passionate about technology, creativity, and the future of engineering.',
-        zh: '2025 年 11 月 6 日，我们办了一场 3D 打印工作坊。20 多个孩子来一起认识 3D 打印：先了解基本原理，再动手把自己的想法做成模型。看着一群对技术、创造和工程感兴趣的小朋友凑在一起，是件挺有意义的事。',
+        en: 'More than 20 children joined us for a hands-on introduction to 3D printing. After learning how a printer builds a model, they designed their own creations.',
+        zh: '20 多名小朋友参加了工作坊。了解 3D 打印机如何制作模型后，他们动手设计了自己的作品。',
       },
     ],
   },
@@ -329,7 +338,7 @@ export const EVENTS: ClubEvent[] = [
       },
     ],
     speaker: {
-      name: 'Prof. Chen Feng',
+      name: { en: 'Prof. Chen Feng', zh: '陈锋教授' },
       affiliation: {
         en: 'Director of AI4CE Lab, NYU. NSF CAREER Awardee.',
         zh: '纽约大学 AI4CE 实验室主任，NSF CAREER 奖获得者。',
@@ -383,23 +392,19 @@ export const EVENTS: ClubEvent[] = [
     ],
     to: '/past-event-involvementfair',
   },
-];
+] as const satisfies readonly ClubEvent[];
 
-/**
- * 全部记录，时间倒序——新的在前，旧的在后。
- * 奖项挂在对应比赛上，所以这一份列表同时就是「参加过哪些比赛」和「拿过哪些奖」。
- */
-export const eventsNewestFirst = (): ClubEvent[] =>
-  EVENTS.slice().sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+// 将战队和赛事 ID 绑定，让 tsc 能发现引用错误或误删的记录。
+type Entry = (typeof EVENTS)[number];
+export type EventId<T extends EventTeam = EventTeam> = Extract<Entry, { team: T }>['id'];
 
-/** 赛事记录（打过比赛的那些），时间倒序 */
-export const competitionEvents = (): ClubEvent[] =>
-  eventsNewestFirst().filter((event) => event.kind === 'competition');
+export type PhotoId<T extends EventTeam> = Extract<Entry, { team: T; img: string }>['id'];
+export type ResultId<T extends EventTeam> = Extract<Entry, { team: T } & (
+  { awards: readonly EventAward[] } | { ranking: LocalizedText } | { match: LocalizedText }
+)>['id'];
 
-/** 社团活动（工作坊、讲座、参访），时间倒序 */
-export const clubEvents = (): ClubEvent[] =>
-  eventsNewestFirst().filter((event) => event.kind === 'club');
+export function eventById(id: EventId): ClubEvent {
+  return EVENTS.find(event => event.id === id)!;
+}
 
-/** 某支队的全部赛事记录，时间倒序 */
-export const eventsByTeam = (team: EventTeam): ClubEvent[] =>
-  eventsNewestFirst().filter((event) => event.team === team);
+export const timeline: ClubEvent[] = [...EVENTS].sort((a, b) => b.dateISO.localeCompare(a.dateISO));

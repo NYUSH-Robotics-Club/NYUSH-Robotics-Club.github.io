@@ -6,85 +6,64 @@
     "contact": "联系",
     "menu": "菜单",
     "closeMenu": "关闭菜单",
-    "skipToContent": "跳到主要内容"
+    "skipToContent": "跳到主要内容",
+    "primary": "主导航",
+    "clubHome": "上海纽约大学机器人俱乐部首页",
+    "school": "上海纽约大学",
+    "switchLanguage": "切换到英文",
+    "otherLanguage": "EN",
+    "chapters": "本页章节"
   },
   "footer": {
     "wechat": "微信",
     "followUs": "关注我们",
     "rights": "上海纽约大学机器人俱乐部 版权所有",
-    "contactEmail": "shanghai.robotics@nyu.edu"
+    "links": "页脚导航",
+    "linkedin": "领英",
+    "instagram": "Instagram",
+    "github": "GitHub 社团主页"
   },
   "home": {
     "title": "上海纽约大学机器人俱乐部",
-    "body1": "社团对所有年级、所有专业开放。一半人做机械、电子和软件，另一半做媒体、市场和后勤——两边都到位，机器人才能上场。",
-    "body2": "我们参加 VEX U 和大疆 RoboMaster 机甲大师高校联盟赛。比赛之外，我们办工作坊，也做自己的项目。",
-    "recordTitle": "比赛与获奖",
-    "recordNote": "社团参加过的每一场比赛，以及拿回来的成绩。新的在前。",
-    "teamsTitle": "两支战队",
+    "recordTitle": "近期动态",
+    "teamsTitle": "核心战队",
     "joinTitle": "加入我们",
-    "joinBody": "每学期初招新，不需要任何基础——直接来参加一次搭建就行。",
+    "joinBody": "每学期初招新，面向所有专业和年级。无需申请，零基础也可以加入。选一个感兴趣的方向，和我们一起动手搭建。",
     "posterAlt": "上海纽约大学机器人俱乐部招新海报",
-    "allEvents": "全部活动与成绩"
+    "allEvents": "全部活动",
+    "eyebrow": "学生机器人社团",
+    "lead": "我们设计制造机器人，举办工作坊，参加 RoboMaster 和 VEX U 赛事。",
+    "join": "加入我们",
+    "explore": "探索战队",
+    "play": "播放粒子动画",
+    "pause": "暂停粒子动画",
+    "overview": "社团速览",
+    "intro": "在上海纽约大学，不同年级和专业的同学一起造机器人。你可以加入工作组、参加工作坊，也可以带着自己的作品走上赛场。",
+    "about": "了解社团",
+    "groups": "工作组",
+    "poster": "查看完整招新海报"
   },
   "about": {
     "title": "关于社团",
-    "lead": "上海纽约大学的学生机器人社团。",
-    "missionTitle": "我们做什么",
-    "missionBody": "我们造竞赛机器人。学生自己设计机械结构、接电路、写控制程序，然后拿去和其他高校对抗。竞赛之外，我们也办面向全校的工作坊和讲座。",
+    "missionBody": "从设计机械结构、连接电路到编写控制程序，我们一起造出能上场比赛的机器人。除了与其他高校同场竞技，我们也举办面向全校的讲座和工作坊。",
     "structureTitle": "我们怎么运转",
-    "structureBody": "社团由学生理事会运营，下设编程、机械、软件、研发、市场与媒体等小组。任何年级的同学都可以加入任何小组——不需要申请，也没有门槛。",
+    "structureBody": "社团由学生理事会运营。五个工作组向所有专业和年级开放，无需申请，也不需要有相关经验。",
     "contactTitle": "联系我们",
     "contactBody": "赞助、合作或其他事宜，发邮件即可，会有理事成员回复你。"
   },
-  "events": {
-    "title": "活动与成绩",
-    "lead": "社团参加过和主办过的全部内容。",
-    "awards": "获奖",
-    "competitions": "比赛与获奖",
-    "pastEvents": "工作坊与参访",
-    "readMore": "阅读更多",
-    "speaker": "主讲人",
-    "categoryAward": "获奖",
-    "categoryCompetition": "参赛",
-    "categoryPast": "社团活动",
-    "competitionsNote": "社团参加过的每一场比赛，以及对应的奖项。新的在前。",
-    "pastNote": "社团办过或参加过的工作坊、讲座与参访。"
-  },
   "contact": {
     "title": "联系我们",
-    "lead": "最快的联系方式是邮件，我们通常几天内回复。",
-    "emailLabel": "邮箱",
+    "lead": "欢迎来信，我们通常会在几天内回复。",
     "socialLabel": "社交媒体",
     "addressLabel": "校区",
-    "addressValue": "上海市浦东新区杨思西路 567 号 上海纽约大学"
-  },
-  "robomaster": {
-    "title": "RoboMaster",
-    "teamLabel": "战队",
-    "teamName": "联合力量 United Force",
-    "lead": "RoboMaster 战队为大疆高校联赛打造完整的机器人阵容。",
-    "intro1": "RoboMaster 是大疆主办的高校机器人竞赛。参赛队要造出一整套机器人——步兵、英雄、哨兵、工程——在 3V3 竞技场上对抗，工程实力决定胜负。",
-    "intro2": "「联合力量」征战 RoboMaster 机甲大师高校联盟赛。2026 赛季，我们带着步兵、英雄与哨兵机器人参加了 3 月在江阴市体育馆举行的江苏站比赛。",
-    "resultsTitle": "2026 赛季",
-    "resultsNote": "战队参加 RoboMaster 2026 机甲大师高校联盟赛江苏站，带回三个奖项。",
-    "photoTitle": "战队合照",
-    "photoAlt": "RoboMaster 2026 江苏站，联合力量队员与社团旗帜和三台机器人合影",
-    "sourcesTitle": "已与 RoboMaster 官方公告核对",
-    "sourceAwards": "RoboMaster 2026 机甲大师高校联盟赛获奖名单",
-    "sourceRobot": "RoboMaster 2026 机甲大师高校联盟赛机器人竞技奖获奖名单",
-    "sourceSignup": "RoboMaster 2026 机甲大师高校联盟赛参赛名单"
-  },
-  "vexu": {
-    "title": "VEX U",
-    "lead": "VEX U 战队自主设计、制造并操控 15 英寸机器人参加 VEX 机器人竞赛。",
-    "resultsTitle": "比赛与获奖",
-    "resultsNote": "2024–25 赛季至今 VEX U 战队参加过的每一场比赛。新的在前。",
-    "empty": "暂无记录。"
+    "addressValue": "上海市浦东新区杨思西路 567 号 上海纽约大学",
+    "campusAlt": "上海纽约大学前滩校区夜景"
   },
   "wechat": {
     "title": "微信公众号",
     "lead": "扫码关注社团公众号。",
-    "back": "返回主页"
+    "back": "返回主页",
+    "alt": "社团微信公众号二维码"
   },
   "notFound": {
     "title": "页面不存在",
@@ -94,10 +73,31 @@
   "general": {
     "loading": "加载中…"
   },
+  "events": {
+    "title": "活动与成绩",
+    "filter": "按类别筛选活动",
+    "all": "全部",
+    "club": "校园活动",
+    "count_one": "{{count}} 条记录",
+    "count_other": "{{count}} 条记录",
+    "readMore": "查看活动回顾",
+    "speaker": "主讲人",
+    "award": "奖项",
+    "rank": "区域排名",
+    "match": "单场赛果"
+  },
+  "gallery": {
+    "expand": "放大图片 · {{title}}",
+    "label": "图片预览",
+    "prev": "上一张",
+    "next": "下一张",
+    "close": "关闭图片预览"
+  },
+  "team": {
+    "results": "参赛记录",
+    "sources": "赛事官方公告"
+  },
   "pastEventFair": {
-    "title": "社团招新会",
-    "date": "2024 年 9 月 12 日",
-    "recapTitle": "活动回顾",
-    "recapBody": "社团在上纽大前滩校区设了摊位，向新同学介绍我们的战队、过往项目和接下来的活动。"
+    "photo": "同学们参观机器人俱乐部摊位"
   }
 }
